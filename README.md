@@ -30,7 +30,7 @@ LLM 코딩 에이전트(Claude Code)로 설계·구현·디버깅했습니다.
 - 선택(실장비): OWON 장비 USB 드라이버, `sigrok-cli`(DSLogic 지원 빌드)
 
 ```bash
-git clone https://github.com/<계정>/benchlab-ai.git
+git clone https://github.com/bobinHong/benchlab-ai.git
 cd benchlab-ai
 pip install -r requirements.txt
 ```
