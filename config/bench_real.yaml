@@ -1,0 +1,25 @@
+# 실장비 설정: OWON SPE8205(전원) · XDM1241(DMM) · OEL1530(전자부하) · DSLogic Plus(로직)
+# COM 번호는 장치관리자에서 확인. 처음엔 `python -m benchlab idn -c config/bench_real.yaml` 로 *IDN? 부터.
+title: 3.3V LDO 입력·부하 스윕 (실장비)
+netlist: circuits/ldo_3v3.cir
+sim_params: {vset: 3.300, kload: 0.004, vdo0: 0.95, rdo: 0.30, iq: 0.005, rsrc: 0.12, pd_max: 1.2}
+grid:
+  vin: [3.8, 4.0, 4.2, 4.4, 4.6, 5.0, 6.0, 9.0, 12.0]
+  iload: [0.01, 0.1, 0.3, 0.5]
+spec: {vout_nom: 3.3, vout_tol_pct: 3.0, pg_delay_max_ms: 3.0, sim_thermal_check: true, sim_headroom_margin_v: 0.2}
+
+bench:
+  mode: real
+  settle_s: 0.5
+  psu_ilim: 1.5
+  psu:  {type: serial, port: COM5, baud: 115200}
+  dmm:  {type: serial, port: COM6, baud: 115200}
+  load: {type: serial, port: COM7, baud: 115200}
+  logic:
+    driver: dreamsourcelab-dslogic
+    samplerate: 1m
+    time_ms: 20
+    channels: {EN: 0, PG: 1}   # EN = 전원 입력(분압해서 3.3V 이하로), PG = LDO 출력 비교기
+  # 펌웨어마다 SCPI 철자가 다르면 여기서만 고친다 (benchlab/instruments.py DEFAULT_CMDS 참고)
+  commands:
+    dmm: {read: "MEAS:VOLT:DC?"}

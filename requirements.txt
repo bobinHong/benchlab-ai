@@ -1,0 +1,8 @@
+numpy>=1.26
+matplotlib>=3.8
+PyYAML>=6.0
+pyserial>=3.5
+pyvisa>=1.14
+pyvisa-py>=0.7
+pytest>=8.0
+python-pptx>=1.0   # 발표자료 생성(tools/make_slides.py)용

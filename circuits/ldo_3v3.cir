@@ -1,0 +1,13 @@
+* 3.3V LDO behavioral model - benchlab-ai sweep template
+* {name} 자리는 sweep 때 값으로 치환된다
+.param VIN={vin} ILOAD={iload}
+V1 vsup 0 DC {VIN}
+Rsrc vsup vin_dut {rsrc_eff}
+* 입력 전류 = 출력 전류 + 무효 전류
+Bin vin_dut 0 I = {iq} + i(Vsense)
+* 출력: 레귤레이션 한계와 드롭아웃 한계 중 낮은 쪽
+Bout vreg 0 V = max(0, min({vset}*(1-{kload}*i(Vsense)), v(vin_dut)-{vdo0}-{rdo}*i(Vsense)))
+Vsense vreg vout DC 0
+Iload vout 0 DC {ILOAD}
+Cout vout 0 10u
+.end
